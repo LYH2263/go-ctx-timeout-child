@@ -6,8 +6,8 @@ import (
 )
 
 func Run(parent context.Context, work func(context.Context) error) error {
-	// BUG: detach from parent
-	ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+	// derive from parent so cancellation propagates; the timeout still bounds the run
+	ctx, cancel := context.WithTimeout(parent, time.Hour)
 	defer cancel()
 	return work(ctx)
 }
